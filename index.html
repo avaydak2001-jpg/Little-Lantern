@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="A friendly AI learning companion that explains school topics like a patient teacher.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Little Lantern — AI Learning Companion</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">✦</span><div><strong>Little Lantern</strong><small>Your learning companion</small></div></div>
+    <button id="profileBtn" class="profile-btn" aria-label="Student settings">⚙</button>
+  </header>
+
+  <main>
+    <section id="setup" class="panel setup-panel">
+      <div class="eyebrow">LET'S PERSONALISE YOUR LEARNING</div>
+      <h1>Every great learner starts with a question.</h1>
+      <p class="muted">Choose a practice profile. You can change it any time.</p>
+      <label>Class
+        <select id="grade">
+          <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option>
+          <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option>
+          <option value="7">Class 7</option><option value="8" selected>Class 8</option><option value="9">Class 9</option>
+          <option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
+        </select>
+      </label>
+      <label>Board
+        <select id="board"><option>CBSE</option><option>ICSE / ISC</option><option>State Board</option><option>Other</option></select>
+      </label>
+      <label>Preferred explanation language
+        <select id="language"><option>English</option><option>Hindi</option><option>Kannada</option><option>Telugu</option><option>Tamil</option><option>Odia</option><option>Malayalam</option><option>Bengali</option><option>Marathi</option></select>
+      </label>
+      <button id="saveProfile" class="primary full">Start learning <span>→</span></button>
+      <p class="tiny muted">Prototype note: use fictional profiles only. This version is for adult testing, not public use by children.</p>
+    </section>
+
+    <section id="chat" class="chat hidden">
+      <div class="welcome">
+        <div class="sparkle">✦</div>
+        <h1>Hi, curious mind!</h1>
+        <p id="profileSummary" class="muted"></p>
+        <p>Ask me anything. I'll explain it step by step, with examples and a little fun.</p>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="status" class="status" aria-live="polite">Your teacher is ready.</div>
+      <form id="composer" class="composer">
+        <textarea id="question" rows="1" placeholder="Ask your question…" aria-label="Your question"></textarea>
+        <button type="button" id="micBtn" class="round" aria-label="Dictate question">🎙</button>
+        <button type="submit" id="sendBtn" class="send" aria-label="Send question">↑</button>
+      </form>
+      <div class="under-composer"><span>✦ Learn at your own pace</span><button id="changeProfile" class="link">Change class / language</button></div>
+    </section>
+  </main>
+
+  <footer>Made by D Abhaya Kumar · AI-generated explanations can make mistakes.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
